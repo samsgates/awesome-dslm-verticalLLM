@@ -1,5 +1,7 @@
 # Awesome DSLM - Vertical LLM
 
+![Awesome DSLM - Vertical LLM: the open knowledge index for domain-specific models, research and engineering](assets/banner.svg)
+
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
 > A community-driven index of domain-specific language models, vertical LLMs, specialist AI models, datasets, evaluation benchmarks and engineering techniques for building reliable industry intelligence.
@@ -463,24 +465,9 @@ Entries are grouped by domain. Each row links to an upstream model card, model c
 
 Training an entirely new foundation model is generally unnecessary for a narrow enterprise application. Begin with a licensed pretrained model, establish an evaluation baseline, then choose the least expensive intervention that closes the capability gap.
 
-```mermaid
-flowchart TD
-    A[Domain scope and target tasks] --> B[Data rights and source quality]
-    B --> C[Baseline evaluation]
-    C --> D{Capability gap}
-    D -->|Current knowledge| E[Retrieval and tools]
-    D -->|Task behavior| F[SFT and PEFT]
-    D -->|Reasoning quality| G[Distillation or preference tuning]
-    D -->|Domain language gap| H[Optional continual pretraining]
-    E --> I[Held-out domain evaluation]
-    F --> I
-    G --> I
-    H --> I
-    I --> J{Meets requirements?}
-    J -->|No| C
-    J -->|Yes| K[Quantization and deployment]
-    K --> L[Monitoring and refresh]
-```
+![DSLM development lifecycle: establish scope and data rights, evaluate the baseline, select a suitable adaptation method, validate, deploy and monitor](assets/dslm-development.svg)
+
+*Figure 1. Evaluation-driven domain specialization. Choose the least expensive method that addresses the measured gap.*
 
 | Technique | What changes | When to use | Limitation |
 | --- | --- | --- | --- |
@@ -504,20 +491,9 @@ A model's native context window is a bound on one inference sequence, not the en
 
 A domain intelligence system can combine a specialized model with retrieval, persistent task state, domain tools and verification. One optional packaging concept is a **Domain Intelligence Pack (DIP)**: model and tokenizer, domain configuration, retrieval indexes, tool schemas, access policies, evaluation suite and inference runtime. DIP is a proposed design pattern, not an industry standard.
 
-```mermaid
-flowchart LR
-    A[Application API] --> B[Query and context planner]
-    B --> C[Hybrid retrieval]
-    B --> D[Memory and task state]
-    B --> E[Domain tools]
-    C --> F[Bounded context assembly]
-    D --> F
-    E --> F
-    F --> G[Specialist DSLM]
-    G --> H[Evidence and policy verification]
-    H -->|Need more evidence| B
-    H -->|Validated response| I[Application]
-```
+![Reference inference runtime: query planning, authorized retrieval, context assembly, specialist model, task state, verification and bounded retries](assets/domain-intelligence-runtime.svg)
+
+*Figure 2. A reference domain intelligence architecture. Runtime orchestration and governed external knowledge complement the model weights.*
 
 | Technique | Purpose | Reference |
 | --- | --- | --- |
@@ -529,6 +505,10 @@ flowchart LR
 | External memory | Store and recover persistent context | [MemGPT paper](https://arxiv.org/abs/2310.08560) |
 | Recursive language-model inference | Inspect external input and split long tasks into bounded subtasks | [RLM research](https://arxiv.org/abs/2512.24601) |
 | KV-cache optimization | Improve serving memory efficiency and reuse repeated prefixes | [vLLM](https://github.com/vllm-project/vllm) |
+
+![Virtual context: partition a large corpus, process bounded token budgets, preserve findings and verify across calls](assets/virtual-context.svg)
+
+*Figure 3. Illustrative context budgeting and recursive processing. The displayed numbers are an example, not a benchmark or an increase in native attention length.*
 
 For enterprise workflows, protect exact values, policy clauses, units, dates, document identifiers and source references during compression. Apply authorization before retrieval. Keep intermediate evidence structured and use bounded execution, cancellation, timeouts and cost limits. Exhaustive review tasks may require scanning every partition, not merely top-k retrieval. Processing a million-token corpus with many bounded calls is **not** a million-token native attention window.
 
